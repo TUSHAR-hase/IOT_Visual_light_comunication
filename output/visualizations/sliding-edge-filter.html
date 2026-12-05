@@ -1,0 +1,83 @@
+<section id="sliding-edge-filter" aria-label="Move a vertical edge filter across the slide's six-by-six image">
+  <div class="viz-row">
+    <button type="button" class="btn" data-move="-1">Previous position</button>
+    <button type="button" class="btn" data-move="1">Next position</button>
+  </div>
+  <div class="grids tabular-nums" aria-hidden="true">
+    <div><h3>Input pixels</h3><div class="matrix" data-grid="pixels"></div></div>
+    <div><h3>Filter</h3><div class="matrix" data-grid="filter"></div></div>
+    <div><h3>Feature map</h3><div class="matrix" data-grid="result"></div></div>
+  </div>
+  <p class="tabular-nums" data-readout aria-live="polite"></p>
+</section>
+<style>
+  #sliding-edge-filter { display: grid; gap: var(--font-size-base); }
+  #sliding-edge-filter .grids { display: flex; align-items: flex-start; flex-wrap: wrap; gap: var(--font-size-base); }
+  #sliding-edge-filter .matrix { display: grid; grid-template-columns: repeat(var(--columns), 1.85em); margin-top: .5em; }
+  #sliding-edge-filter .matrix span { display: grid; place-items: center; min-height: 1.85em; box-shadow: inset 0 0 0 .5px var(--border); }
+  #sliding-edge-filter .matrix .in-patch { background: var(--accent); color: var(--accent-foreground); }
+  #sliding-edge-filter .matrix .current { background: var(--primary); color: var(--primary-foreground); font-weight: 500; }
+  #sliding-edge-filter .matrix .add { text-decoration: underline; }
+  #sliding-edge-filter .matrix .subtract { text-decoration: underline double; }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('sliding-edge-filter');
+  const pixels = [[3,0,1,2,7,4],[1,5,8,9,3,1],[2,7,2,5,1,3],
+                  [0,1,3,1,7,8],[4,2,1,6,2,8],[2,4,5,2,3,9]];
+  const kernel = Array.from({length: 3}, () => [1,0,-1]);
+  const previous = root.querySelector('[data-move="-1"]');
+  const next = root.querySelector('[data-move="1"]');
+  const readout = root.querySelector('[data-readout]');
+  function makeGrid(name, values) {
+    const grid = root.querySelector('[data-grid="' + name + '"]');
+    grid.style.setProperty('--columns', values[0].length);
+    return values.map(row => row.map(value => {
+      const cell = document.createElement('span');
+      cell.textContent = value;
+      grid.append(cell);
+      return cell;
+    }));
+  }
+  const inputs = makeGrid('pixels', pixels);
+  const filterCells = makeGrid('filter', kernel);
+  filterCells.forEach(row => {
+    row[0].className = 'add';
+    row[2].className = 'subtract';
+  });
+  const outputs = makeGrid('result', Array.from({length: 4}, () => Array(4).fill('·')));
+  let step;
+  function render(value) {
+    step = Number.isInteger(value) && value >= 0 && value < 16 ? value : 0;
+    const row = Math.floor(step / 4);
+    const col = step % 4;
+    inputs.forEach((cells, r) => cells.forEach((cell, c) => {
+      const inside = r >= row && r < row + 3 && c >= col && c < col + 3;
+      cell.className = inside ? ['in-patch add','in-patch','in-patch subtract'][c - col] : '';
+    }));
+    let left, right;
+    outputs.forEach((cells, r) => cells.forEach((cell, c) => {
+      const l = pixels[r][c] + pixels[r+1][c] + pixels[r+2][c];
+      const h = pixels[r][c+2] + pixels[r+1][c+2] + pixels[r+2][c+2];
+      const index = r * 4 + c;
+      cell.textContent = index <= step ? String(l - h) : '·';
+      cell.className = index === step ? 'current' : '';
+      if (index === step) { left = l; right = h; }
+    }));
+    readout.textContent = 'Row ' + (row + 1) + ', column ' + (col + 1) + ' · Left sum ' + left + ' − right sum ' + right + ' = ' + (left - right);
+    previous.disabled = step === 0;
+    next.disabled = step === 15;
+  }
+  function restore(state) { render(state?.modelContent?.filterPosition); }
+  restore(window.openai?.widgetState);
+  window.addEventListener('openai:set_globals', e => {
+    if (e.detail?.globals && 'widgetState' in e.detail.globals) restore(e.detail.globals.widgetState);
+  });
+  for (const button of [previous, next]) {
+    button.addEventListener('click', () => {
+      render(step + Number(button.dataset.move));
+      window.openai?.setWidgetState?.({modelContent:{filterPosition:step}})?.catch(() => {});
+    });
+  }
+})();
+</script>

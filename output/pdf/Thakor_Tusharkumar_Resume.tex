@@ -1,0 +1,97 @@
+% Compile with pdfLaTeX or XeLaTeX. All resume content is ordinary selectable text.
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,left=15mm,right=15mm,top=16mm,bottom=15mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{helvet}
+  \renewcommand{\familydefault}{\sfdefault}
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyreheros-regular.otf}[
+    BoldFont=texgyreheros-bold.otf,
+    ItalicFont=texgyreheros-italic.otf,
+    BoldItalicFont=texgyreheros-bolditalic.otf]
+\fi
+\usepackage{enumitem}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Thakor Tusharkumar Amarsinh - Computer Science Resume},
+            pdfauthor={Thakor Tusharkumar Amarsinh}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{label=\textbullet,leftmargin=12bp,labelsep=5bp,
+                  topsep=1.5bp,itemsep=1bp,parsep=0pt,partopsep=0pt}
+\newcommand{\ressection}[1]{\par\vspace{11bp}{\fontsize{14bp}{17bp}\selectfont\bfseries #1\par}%
+  \vspace{2bp}\hrule height 0.4bp\vspace{4bp}}
+\newcommand{\entry}[1]{\par\vspace{6bp}\textbf{#1}\par}
+\newcommand{\skill}[2]{\textbf{#1}\enspace #2\par}
+\newcommand{\divider}{\enspace\textbar\enspace}
+
+\begin{document}
+\raggedright
+\fontsize{11bp}{15bp}\selectfont
+{\fontsize{24bp}{28bp}\selectfont\bfseries Thakor Tusharkumar Amarsinh\par}
+\vspace{3bp}
++91 9054896753\divider\href{mailto:thakorrajta859@gmail.com}{thakorrajta859@gmail.com}\par
+{\fontsize{9.5bp}{12.5bp}\selectfont
+\href{https://github.com/TUSHAR-hase}{github.com/TUSHAR-hase}\divider
+\href{https://www.linkedin.com/in/thakor-tushar-a34ab3288/}{linkedin.com/in/thakor-tushar-a34ab3288}\divider
+\href{https://portfolio-sigma-one-hbcernvfa.vercel.app/}{portfolio-sigma-one-hbcernvfa.vercel.app}\par}
+
+\ressection{Education}
+\textbf{Institute of Infrastructure, Technology, Research and Management (IITRAM)}, Ahmedabad\par
+B.Tech in Computer Science and Engineering\divider 2023--2027 (expected)\divider CGPA 7.61/10\par
+Class XII (2023), 97.20 percentile\divider Class X (2021), 96.27 percentile\par
+
+\ressection{Technical Skills}
+\skill{Languages}{C++, JavaScript, Python, Dart}
+\skill{Web and mobile}{Node.js, React.js, Next.js, REST APIs, JWT authentication, Flutter}
+\skill{Databases and tools}{MongoDB, MySQL, Firebase, Git, Docker, Postman, VS Code}
+\skill{Computer vision}{YOLO, OpenCV}
+\skill{Program analysis}{Static single assignment (SSA), call graphs, control-flow graphs}
+\skill{CS fundamentals}{Data structures and algorithms, object-oriented programming, system design}
+\skill{Systems}{Operating systems, computer networks, database management systems}
+
+\ressection{Experience}
+\textbf{Web Development Intern}\divider InAmigos Foundation\par
+\begin{itemize}
+  \item Connected the foundation's React.js frontend to Node.js backend services through REST APIs.
+\end{itemize}
+
+\ressection{Projects}
+\textbf{LLREVE-Hybrid}\divider C program equivalence verification, final-year project\par
+\begin{itemize}
+  \item Extending LLREVE to compare how introductory C programs behave on identical inputs.
+  \item Combining AST normalization, differential testing, SMT verification, and bounded model checking.
+\end{itemize}
+\entry{Rail Madad --- Railway Complaint Management System}
+\begin{itemize}
+  \item Built a system to file and track passenger complaints using PNR, train, and coach details.
+  \item Automated department routing and staff assignment, with IVR confirmations and SMS fallback.
+\end{itemize}
+\entry{Cab Booking System}
+\begin{itemize}
+  \item Built backend services to create rides, assign drivers, and calculate fares for long-distance trips.
+  \item Implemented rider and driver authentication and real-time ride status updates.
+\end{itemize}
+\entry{Garbage Detection System}
+\begin{itemize}
+  \item Built a computer vision system to detect and classify waste in images and video streams.
+  \item Trained and evaluated an object detection model to distinguish plastic, paper, and organic waste.
+\end{itemize}
+\entry{Women's Safety Application}
+\begin{itemize}
+  \item Built and presented an SOS and location-tracking app with a four-person team in 36 hours.
+  \item Won third place at Atmiya University's 2024 ANVESHANA National Level Hackathon.
+\end{itemize}
+
+\ressection{Recognition and Training}
+\begin{itemize}
+  \item Received a Certificate of Appreciation from InAmigos Foundation in October 2026.
+  \item Participated in Machine Learning with Python at COE-AIML, IITRAM.
+  \item Participated in IITRAM's CyberWise Cybersecurity Workshop.
+\end{itemize}
+\end{document}
